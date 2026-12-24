@@ -54,8 +54,13 @@ $(object_files): $(source_files)
 #\t     .cpp
 #\t
 #\t     We are almost... there. Bare with the process. 
-#\t     So you can kind of see that .cpp files are necessary to our executable. There is still
-#\t     missing 
+#\t     So you can kind of see that .cpp files are necessary to generating our final file, the executable. Great, however.
+#\t     
+#\t     We are still missing some pieces to this puzzle. From what we understand, .cpp files go through a process 
+#\t     "refinement" before it becomes the almighty executable file - or what they consider the target. Really the target
+#\t     can be any file (possibly other objects?) that shows the files used to create itself. Then the rule is how things
+#\t     come together to form the target file. 
+#\t
 #\t
 
 
