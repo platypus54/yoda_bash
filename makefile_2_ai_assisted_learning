@@ -30,7 +30,7 @@ target_file := thiswillbetheexecutablefile
 #{TAB}  Rule2... 
 
 #\t the target file depends on object files
-$(target_file) : $(object_files)
+$(target_file): $(object_files)
       $(CXX) $(CXXFLAGS) -c $(object_files) 
 
 #\t the object files depends on source files
@@ -38,3 +38,26 @@ $(object_files): $(source_files)
       $(CXX) $(CXXFLAGS) -c $(source_files) -o $(object_files)
 
 #\t the source files depends on user
+
+#target = a, b = .cpp1 , c = .cpp2  we have these at first ()
+#at first glance we have that a depends on b and c.But b and c here do not depend on each other
+#\t     a < - b
+#\t     ^
+#\t     |  
+#\t     c
+#\t
+#\t             - or - 
+#\t
+#\t     executable < - .cpp
+#\t     ^
+#\t     |  
+#\t     .cpp
+#\t
+#\t     We are almost... there. Bare with the process. 
+#\t     So you can kind of see that .cpp files are necessary to our executable. There is still
+#\t     missing 
+#\t
+
+
+
+
