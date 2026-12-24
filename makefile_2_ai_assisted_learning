@@ -38,6 +38,8 @@ $(object_files): $(source_files)
       $(CXX) $(CXXFLAGS) -c $(source_files) -o $(object_files)
 
 #\t     The source files depends on user.
+
+
 #\t     
 #\t     target = a,   b = .cpp1 ,   c = .cpp2    
 #\t 
@@ -67,10 +69,10 @@ $(object_files): $(source_files)
 #\t     come together to form the target file. So far we kind of have that idea in our figure above. 
 #\t
 #\t     What we are missing is the transformation of .cpp to .o. Both b and c are .cpp so they need accompanying
-#\t     object files. Let d and e be the .o files for b and c. d depends on b while e depends on c. In otherwords, c is the 
-#\t     prequisite of d. When c doesn't exist there can be no d. Or, when the source code file does not exist then the        
-#\t     compiler can not create the object file. When the compiler can not generate the object file, then the executable file, 
-#\t     will not generate, leaving us with a whole lot of null to sweep into bin.      
+#\t     object files. Let d and e be the .o files for b and c. d depends on b while e depends on c. In otherwords, b is the 
+#\t     prequisite of d and c is the pre- for e. When c doesn't exist there can be no e. Or, when the source code file does    
+#\t     not exist then the compiler can not create the object file. When the compiler can not generate the object file, then 
+#\t     the executable file, will not generate, leaving us with a whole lot of null to sweep into bin.      
 #\t
 #\t
 #\t
