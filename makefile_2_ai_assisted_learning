@@ -70,10 +70,23 @@ $(object_files): $(source_files)
 #\t
 #\t     What we are missing is the transformation of .cpp to .o. Both b and c are .cpp so they need accompanying
 #\t     object files. Let d and e be the .o files for b and c. d depends on b while e depends on c. In otherwords, b is the 
-#\t     prequisite of d and c is the pre- for e. When c doesn't exist there can be no e. Or, when the source code file does    
-#\t     not exist then the compiler can not create the object file. When the compiler can not generate the object file, then 
-#\t     the executable file, will not generate, leaving us with a whole lot of null to sweep into bin.      
+#\t     prerequisite of d and c is the pre- for e. When c doesn't exist there can be no e. Or, when the source code file   
+#\t     does not exist then the compiler can not create the object file. When the compiler can not generate the object file,
+#\t     then the executable file will not generate, leaving us with a whole lot of null to sweep into bin.      
 #\t
 #\t
 #\t
-
+#\t     d < - b
+#\t     e < - c
+#\t  
+#\t     .o1 < - .cpp1
+#\t     .o2 < - .cpp2
+#\t     
+#\t
+#\t     .t1 < - .o1 < - .cpp1
+#\t     ^
+#\t     |  
+#\t     .o2 < - .cpp2
+#\t     
+#\t     
+#\t
