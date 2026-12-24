@@ -1,6 +1,6 @@
-#variables that help shorten our work
 
-#declares the compiler we will use. In our case it will be g++
+#declares the compiler we will use. In our case it will be g++ 
+#be wary - clang is a thang. mac uses an alias for g++. 
 CXX := g++ 
 
 #add flags to extend the functionality when we run g++
