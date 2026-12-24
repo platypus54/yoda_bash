@@ -5,7 +5,6 @@
 #g++ -> preprocessing, compliation, and linking
 #make -> recipe builder 
 
-
 #declares the compiler we will use. In our case it will be g++ 
 #be wary - clang is a thang. mac uses an alias for g++. 
 CXX := g++ 
@@ -30,10 +29,12 @@ target_file := thiswillbetheexecutablefile
 #{TAB}  Rule1
 #{TAB}  Rule2... 
 
-
-$(object_files): $(source_files)
-      $(CXX) $(CXXFLAGS) -c $(source_files) -o $(object_files)
-
+#\t the target file depends on object files
 $(target_file) : $(object_files)
       $(CXX) $(CXXFLAGS) -c $(object_files) 
 
+#\t the object files depends on source files
+$(object_files): $(source_files)
+      $(CXX) $(CXXFLAGS) -c $(source_files) -o $(object_files)
+
+#\t the source files depends on user
