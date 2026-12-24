@@ -15,12 +15,15 @@ target_file := thiswillbetheexecutablefile
 
 
 #The rules here allow make to understand what to do with files.
-#The top half of the rule is split into two parts. On the left hand side we have the target. This "target" is the file that will be made from other files. There are also files that are used to, for the lack of a better word, make, the target file. Underneath that will be the instructions. 
+#The top half of the rule is split into two parts. On the left hand side we have the target. 
+#This "target" is the file that will be made from other files. To the right are the files used to, 
+#for the lack of a better word, make, the target file. Underneath that will be the instructions that 
+#show how the target is built from the prerequistes. 
+
 #Barebones simple version of the rule
 #TARGET: preReq1, preReq2.... 
 #{TAB}  Rule1
 #{TAB}  Rule2... 
-
 
 
 $(object_files): $(source_files)
