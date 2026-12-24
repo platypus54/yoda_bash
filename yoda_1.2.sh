@@ -1,3 +1,5 @@
+#oldie circa 2016? 
+
 #!/bin/bash
 
 # test variable for while loops; 0: loop runs 1: loop breaks. 
