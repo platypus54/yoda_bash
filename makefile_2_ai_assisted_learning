@@ -1,3 +1,9 @@
+#.cpp -> .o -> linked .o -> exe
+#preprocessor -> compiler -> linker -> ? 
+#g++ -> preprocessing, compliation, and linking
+#make -> recipe builder
+
+
 
 #declares the compiler we will use. In our case it will be g++ 
 #be wary - clang is a thang. mac uses an alias for g++. 
