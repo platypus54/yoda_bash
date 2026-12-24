@@ -1,0 +1,59 @@
+# ============================================================================
+# 1. Variables (compiler & flags)
+# ============================================================================
+# `:=` is "simply expanded" assignment: evaluated once when read (faster and
+# avoids accidental self-referencing loops compared to `=`).
+CXX      := g++
+
+# Flags passed during compilation (and often linking):
+#   -std=c++17  : use the C++17 language standard
+#   -Wall       : enable common warnings
+#   -Wextra     : enable additional helpful warnings
+#   -g          : include debug symbols for gdb/lldb
+CXXFLAGS := -std=c++17 -Wall -Wextra -g
+
+# ============================================================================
+# 2. Targets, sources, and derived object lists
+# ============================================================================
+# Name of the final executable to produce.
+TARGET := app
+
+# Explicit list of source files (safer than wildcarding in larger projects so
+# stray scratch files don't get linked by accident).
+SRCS   := main.cpp helper.cpp
+
+# Substitution reference: replace each `.cpp` suffix with `.o` to get the list
+# of object files that must be compiled before linking.
+OBJS   := $(SRCS:.cpp=.o)
+
+# First target in the file is the default when you run `make` with no args.
+all: $(TARGET)
+
+# Link step:
+#   Prerequisites: $(OBJS) — Make checks timestamps on every .o file and
+#   rebuilds $(TARGET) if any .o is newer than $(TARGET) (or missing).
+#   Recipe (MUST begin with a real TAB character, not spaces):
+#     $@ : automatic variable for the target name (`app`)
+#     $^ : automatic variable for all prerequisites (all `.o` files, deduplicated)
+$(TARGET): $(OBJS)
+	$(CXX) $(CXXFLAGS) -o $@ $^
+
+# Pattern rule: teaches Make how to build ANY `foo.o` from `foo.cpp`.
+#   -c : compile only (produce object file, do not link)
+#   $< : automatic variable for the first prerequisite (`foo.cpp`)
+#   $@ : automatic variable for the target (`foo.o`)
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+# ============================================================================
+# 3. Utility / phony targets
+# ============================================================================
+# Declares that `all` and `clean` are command names, not real files on disk.
+# Without this, creating a file named `clean` would cause `make clean` to say
+# "`clean` is up to date" and do nothing.
+.PHONY: all clean
+
+# Removes generated artifacts so you can force a fresh build.
+# `-f` avoids errors if the files don't already exist.
+clean:
+	rm -f $(OBJS) $(TARGET)
