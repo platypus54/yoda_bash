@@ -1,11 +1,16 @@
 #variables that help shorten our work
-
 #declares the compiler we will use. In our case it will be g++
-cxx := g++ 
+
+compiler := g++ 
 
 #add flags to extend the functionality when we run g++
-cxxFlags := -stdc++17 -Wall -g -D_GLIBCXX_DEBUG
 
-target_file := advent_main.cpp
-objs_files := advent_main.o
+compilerFlags := -stdc=++17 -Wall -g -D_GLIBCXX_DEBUG
+
+#declares the 
+
+sources_files := sourcefilestobetranslated
+object_files := sourcefilesnowasobjectfiles
+target_file := thiswillbetheexecutablefile
+
 
