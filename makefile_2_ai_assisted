@@ -1,16 +1,31 @@
 #variables that help shorten our work
-#declares the compiler we will use. In our case it will be g++
 
-compiler := g++ 
+#declares the compiler we will use. In our case it will be g++
+CXX := g++ 
 
 #add flags to extend the functionality when we run g++
-
-compilerFlags := -stdc=++17 -Wall -g -D_GLIBCXX_DEBUG
+CXXFLAGS := -stdc=++17 -Wall -g -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -fsanitize=address,undefined 
 
 #important files
-
 sources_files := sourcefilestobetranslated
 object_files := sourcefilesnowasobjectfiles
 target_file := thiswillbetheexecutablefile
 
+#the core of it all..  a catepiller to a butterfly
+
+
+#The rules here allow make to understand what to do with files.
+#The top half of the rule is split into two parts. On the left hand side we have the target. This "target" is the file that will be made from other files. There are also files that are used to, for the lack of a better word, make, the target file. Underneath that will be the instructions. 
+#Barebones simple version of the rule
+#TARGET: preReq1, preReq2.... 
+#{TAB}  Rule1
+#{TAB}  Rule2... 
+
+
+
+$(object_files): $(source_files)
+      $(CXX) $(CXXFLAGS) -c $(source_files) -o $(object_files)
+
+$(target_file) : $(object_files)
+      $(CXX) $(CXXFLAGS) -c $(object_files) 
 
