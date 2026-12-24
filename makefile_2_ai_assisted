@@ -7,7 +7,7 @@ compiler := g++
 
 compilerFlags := -stdc=++17 -Wall -g -D_GLIBCXX_DEBUG
 
-#declares the 
+#important files
 
 sources_files := sourcefilestobetranslated
 object_files := sourcefilesnowasobjectfiles
