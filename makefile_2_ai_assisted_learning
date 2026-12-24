@@ -1,8 +1,9 @@
 #.cpp -> .o -> linked .o -> exe
-#preprocessor -> compiler -> linker -> ? 
+#updated: .cpp -> .ii -> .s -> .o -> exe
+#preprocessor -> compiler -> linker
+#updated: preprocessor -> compiler -> assembler -> linker
 #g++ -> preprocessing, compliation, and linking
-#make -> recipe builder
-
+#make -> recipe builder 
 
 
 #declares the compiler we will use. In our case it will be g++ 
@@ -17,9 +18,7 @@ sources_files := sourcefilestobetranslated
 object_files := sourcefilesnowasobjectfiles
 target_file := thiswillbetheexecutablefile
 
-#the core of it all..  a catepiller to a butterfly
-
-
+#the core of it all..  a caterpillar to a butterfly
 #The rules here allow make to understand what to do with files.
 #The top half of the rule is split into two parts. On the left hand side we have the target. 
 #This "target" is the file that will be made from other files. To the right are the files used to, 
