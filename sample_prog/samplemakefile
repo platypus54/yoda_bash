@@ -1,0 +1,8 @@
+
+CXX := g++ 
+
+CXXFLAGS := -stdc=++17 -Wall -g -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -fsanitize=address,undefined 
+
+#important files
+
+sampleProgram := 
